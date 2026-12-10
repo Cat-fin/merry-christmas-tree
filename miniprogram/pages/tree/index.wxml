@@ -1,0 +1,68 @@
+<view class="page {{warm ? 'warm' : ''}}">
+  <view class="heading">
+    <view class="title">圣诞祝福树</view>
+    <view class="welcome">愿冬夜的灯，照见每一份心意。</view>
+    <view class="count">✧ 已挂 {{count}} 张贺卡</view>
+  </view>
+  <canvas id="treeCanvas" type="webgl" class="canvas" disable-scroll="true"
+    bindtouchstart="onTouches" bindtouchmove="onTouches" bindtouchend="onTouches" bindtouchcancel="onTouchCancel" />
+  <view class="tools">
+    <button class="tool-entry" size="mini" bindtap="toggleTools" aria-label="{{toolsOpen ? '收起操作' : '展开操作'}}">··· 操作</button>
+    <view wx:if="{{toolsOpen}}" class="panel">
+      <button class="item" bindtap="toggleBare">{{bare ? '恢复装扮' : '查看素树'}}</button>
+      <button class="item" bindtap="toggleDress">{{dressing ? '收起装扮' : '装扮'}}</button>
+      <view wx:if="{{dressing}}" class="dress-options">
+        <picker range="{{backgroundNames}}" value="{{backgroundIndex}}" data-key="background" bindchange="changeDress">
+          <view class="option">背景 <text>{{backgroundNames[backgroundIndex]}} ›</text></view>
+        </picker>
+        <picker range="{{lightNames}}" value="{{lightIndex}}" data-key="lights" bindchange="changeDress">
+          <view class="option">灯串 <text>{{lightNames[lightIndex]}} ›</text></view>
+        </picker>
+        <picker range="{{topNames}}" value="{{topIndex}}" data-key="top" bindchange="changeDress">
+          <view class="option">树顶 <text>{{topNames[topIndex]}} ›</text></view>
+        </picker>
+      </view>
+      <button class="item" bindtap="toggleMusic">{{playing ? '暂停音乐' : '播放音乐'}}</button>
+      <button class="item" bindtap="openEditor">挂贺卡</button>
+    </view>
+  </view>
+  <view wx:if="{{sceneError}}" class="status error">{{sceneError}}</view>
+  <view wx:elif="{{selecting}}" class="status">
+    <text>{{savingCard ? '正在保存贺卡' : '轻点树上的青白菱形挂点'}}</text>
+    <button class="item" size="mini" bindtap="openEditor" disabled="{{savingCard}}">返回编辑</button>
+  </view>
+  <view wx:else class="hint">拖动转树 · 双指缩放</view>
+  <view wx:if="{{editor}}" class="overlay">
+    <view class="editor">
+      <view class="editor-caption"><text>写张贺卡</text><button class="close" size="mini" bindtap="closeEditor">关闭</button></view>
+      <picker range="{{cardNames}}" value="{{style}}" bindchange="changeCardStyle">
+        <view class="option">贺卡样式 <text>{{cardNames[style]}} ›</text></view>
+      </picker>
+      <view class="privacy">祝福和图片仅树主可读</view>
+      <textarea class="blessing" value="{{draft}}" cursor="{{cursor}}" bindinput="readDraft" maxlength="120" placeholder="写给这棵树的主人" />
+      <view class="attachment-tools">
+        <button class="media-button" size="mini" bindtap="toggleEmoji">插入表情</button>
+        <button class="media-button" size="mini" bindtap="chooseImages" disabled="{{selectingImages || images.length >= imageLimit}}">添加图片 / GIF</button>
+      </view>
+      <view wx:if="{{emojiOpen}}" class="emoji-list">
+        <button wx:for="{{emoji}}" wx:key="label" class="media-button emoji" size="mini" bindtap="insertEmoji"
+          data-index="{{index}}" aria-label="插入{{item.label}}表情">{{item.symbol}}</button>
+      </view>
+      <view wx:if="{{images.length}}" class="draft-gallery">
+        <view wx:for="{{images}}" wx:key="src" class="attachment">
+          <image src="{{item.src}}" mode="aspectFill" aria-label="附件 {{index + 1}}" />
+          <button class="remove-image" size="mini" bindtap="removeImage" data-index="{{index}}" aria-label="移除附件 {{index + 1}}">×</button>
+        </view>
+      </view>
+      <button class="submit" bindtap="chooseBranch" disabled="{{selectingImages}}">去选树枝</button>
+    </view>
+  </view>
+  <view wx:if="{{reading}}" class="overlay">
+    <view class="editor">
+      <view class="editor-caption"><text>收到的贺卡</text><button class="close" size="mini" bindtap="closeReader">关闭</button></view>
+      <view wx:if="{{reading.body}}" class="reader-body">{{reading.body}}</view>
+      <image wx:for="{{reading.images}}" wx:key="src" class="reader-image" src="{{item.src}}" mode="aspectFit"
+        style="width: {{item.width}}px; height: {{item.height}}px;" aria-label="贺卡图片 {{index + 1}}" />
+    </view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+{
+  "description": "圣诞祝福树交互小样",
+  "projectname": "Merry Christmas",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "es6": true,
+    "minified": false
+  }
+}

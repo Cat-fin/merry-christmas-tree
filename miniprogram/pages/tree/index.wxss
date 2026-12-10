@@ -1,0 +1,42 @@
+page {
+  background: #122321;
+  color: #f3e9d0;
+}
+.page {
+  position: relative;
+  height: 100vh;
+  min-height: 760rpx;
+  background: radial-gradient(ellipse at 68% 49%, #426458 0%, #1c3736 49%, #102220 100%);
+  overflow: hidden;
+}
+.page.warm { background: radial-gradient(ellipse at 41% 57%, #644831 0%, #453629 36%, #24231d 100%); }
+.heading { position: absolute; top: 56rpx; left: 46rpx; z-index: 1; pointer-events: none; }
+.title { font-family: "Songti SC", serif; font-size: 66rpx; font-weight: 600; letter-spacing: 4rpx; }
+.welcome { color: #d4cdb8; font-size: 25rpx; margin-top: 16rpx; }
+.count { color: #e6c88e; font-size: 23rpx; margin-top: 20rpx; }
+.canvas { position: absolute; left: 0; top: 220rpx; width: 100%; height: calc(100% - 278rpx); }
+.tools { position: absolute; top: 32rpx; right: 34rpx; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; }
+button::after { border: none; }
+.tool-entry, .item, .close { color: #f3e9d0; margin: 0; background: transparent; }
+.tool-entry { background: #192a25; border: 1rpx solid #5d6e5d; border-radius: 200rpx; padding: 0 22rpx; font-size: 23rpx; line-height: 78rpx; }
+.panel { margin-top: 14rpx; width: 288rpx; padding: 8rpx 12rpx; background: #172723; border: 1rpx solid #667268; border-radius: 18rpx; box-shadow: 0 20rpx 50rpx #0716108c; }
+.item, .close { font-size: 26rpx; text-align: left; min-height: 74rpx; line-height: 74rpx; padding: 0 16rpx; }
+.dress-options { padding: 0 15rpx; }
+.option { display: flex; justify-content: space-between; padding: 13rpx 0; color: #e0d6bb; font-size: 25rpx; }
+.hint, .status { position: absolute; bottom: 28rpx; left: 0; right: 0; text-align: center; color: #d3d5c6; font-size: 23rpx; }
+.status .item { display: block; margin: 0 auto; text-align: center; }
+.status.error { bottom: 50%; }
+.overlay { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; padding: 32rpx; background: #071410aa; }
+.editor { width: 100%; max-height: 84vh; overflow-y: auto; background: #1c2d28; border: 1rpx solid #7e8c73; border-radius: 24rpx; padding: 26rpx; box-sizing: border-box; }
+.editor-caption { display: flex; justify-content: space-between; align-items: center; font-size: 34rpx; }
+.privacy { color: #cfbc98; margin: 18rpx 0 10rpx; font-size: 23rpx; }
+.blessing { width: 100%; box-sizing: border-box; height: 165rpx; padding: 16rpx; background: #122621; border-radius: 10rpx; border: 1rpx solid #596b59; font-size: 27rpx; }
+.submit { margin-top: 20rpx; background: #dcc08b; color: #192722; border-radius: 13rpx; font-size: 27rpx; }
+.attachment-tools, .emoji-list, .draft-gallery { display: flex; gap: 12rpx; flex-wrap: wrap; margin: 13rpx 0 0; }
+.media-button { margin: 0; background: #263a31; border: 1rpx solid #526b58; color: #f3e9d0; border-radius: 12rpx; }
+.media-button.emoji { font-size: 28rpx; min-width: 65rpx; padding: 0 14rpx; }
+.attachment { position: relative; width: 119rpx; height: 119rpx; }
+.attachment image { width: 100%; height: 100%; border-radius: 10rpx; }
+.remove-image { position: absolute; right: 2rpx; top: 2rpx; margin: 0; padding: 0; width: 49rpx; line-height: 49rpx; color: #f3e9d0; background: #142820; border-radius: 100%; }
+.reader-body { margin: 15rpx 0; white-space: pre-wrap; word-break: break-all; font-size: 27rpx; line-height: 1.7; }
+.reader-image { display: block; max-width: 100%; margin-top: 14rpx; border-radius: 10rpx; }

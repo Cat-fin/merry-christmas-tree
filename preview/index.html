@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>圣诞祝福树 · 交互小样</title>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-bar">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">✦</span> 冬日来信</span>
+      <span id="page-mode" class="prototype">交互小样</span>
+    </header>
+    <section class="stage" aria-label="圣诞祝福树">
+      <div class="scene-backdrop" aria-hidden="true"></div>
+      <div class="intro">
+        <h1>圣诞<br>祝福树</h1>
+        <p class="welcome" id="welcome">愿冬夜的灯，照见每一份心意。</p>
+        <p class="card-count"><span aria-hidden="true">✧</span> <span id="count">已挂 0 张贺卡</span></p>
+      </div>
+      <div class="canvas-wrap" id="view">
+        <canvas id="tree" aria-label="可拖动旋转、双指缩放的圣诞树"></canvas>
+        <p class="scene-status" id="scene-status" role="status" hidden></p>
+        <button type="button" id="cancel-branch" class="branch-cancel" hidden>返回编辑</button>
+      </div>
+      <div class="tools">
+        <button type="button" id="tools-toggle" class="tools-toggle" aria-expanded="false" aria-controls="tool-panel">
+          <span aria-hidden="true" class="tool-dots">···</span><span>操作</span>
+        </button>
+        <div id="tool-panel" class="tool-panel" hidden>
+          <button type="button" id="bare" aria-pressed="false">查看素树</button>
+          <details id="dress-panel">
+            <summary>装扮</summary>
+            <div class="options">
+              <label>背景 <select data-setting="background"><option value="snow">雪夜</option><option value="fire">壁炉</option></select></label>
+              <label>灯串 <select data-setting="lights"><option value="gold">暖金</option><option value="color">彩灯</option></select></label>
+              <label>树顶 <select data-setting="top"><option value="star">金星</option><option value="snowflake">雪花</option></select></label>
+            </div>
+          </details>
+          <button type="button" id="music" aria-pressed="false">播放音乐</button>
+          <button type="button" id="write-card">挂贺卡</button>
+          <button type="button" id="edit-welcome" hidden>编辑欢迎语</button>
+          <button type="button" id="share-tree" hidden>分享这棵树</button>
+          <button type="button" id="refresh-tree" hidden>刷新贺卡</button>
+        </div>
+      </div>
+      <p class="gesture-hint"><span>拖动转树</span><span>双指缩放</span></p>
+    </section>
+    <footer class="page-footer">
+      <span id="local-note">贺卡仅保存在当前浏览器</span>
+      <a href="/" id="my-tree" hidden>我的树</a>
+      <button type="button" class="footer-button" id="leave-tree" hidden>退出管理</button>
+    </footer>
+  </main>
+  <dialog id="editor">
+    <form id="card-form">
+      <header><h2>写张贺卡</h2><button type="button" class="close" data-close="editor" aria-label="关闭">×</button></header>
+      <label for="card-style">贺卡样式</label>
+      <select id="card-style"><option value="0">红绿格纹</option><option value="1">金边</option><option value="2">冬日雪景</option></select>
+      <label for="blessing">祝福和图片仅树主可读</label>
+      <textarea id="blessing" rows="4" maxlength="120" placeholder="写给这棵树的主人"></textarea>
+      <div class="card-tools">
+        <button id="emoji-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="emoji-list">插入表情</button>
+        <button id="image-toggle" type="button" class="secondary">添加图片 / GIF</button>
+        <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+      </div>
+      <div id="emoji-list" class="emoji-list" hidden></div>
+      <div id="draft-gallery" class="draft-gallery" hidden></div>
+      <p id="media-note" class="media-note" role="status" hidden></p>
+      <button class="primary" type="submit">去选树枝</button>
+    </form>
+  </dialog>
+  <dialog id="reader">
+    <article>
+      <header><h2>收到的贺卡</h2><button type="button" class="close" data-close="reader" aria-label="关闭">×</button></header>
+      <p id="card-message"></p>
+      <p id="reader-note" class="media-note" role="status" hidden></p>
+      <div id="reader-gallery" class="reader-gallery" hidden></div>
+    </article>
+  </dialog>
+  <dialog id="tree-entry">
+    <form id="login-tree">
+      <header><h2>我的圣诞树</h2></header>
+      <button class="primary" id="create-tree" type="button">创建我的树</button>
+      <label for="tree-key">用管理密钥打开已有的树</label>
+      <input id="tree-key" type="password" autocomplete="off" maxlength="64" required>
+      <button class="secondary entry-button" type="submit">打开我的树</button>
+      <p id="entry-note" class="media-note" role="status" hidden></p>
+    </form>
+  </dialog>
+  <dialog id="secret-dialog">
+    <article>
+      <header><h2>保存你的管理密钥</h2></header>
+      <p>换手机时用它打开自己的树。分享时只发树的二维码。</p>
+      <input id="new-tree-key" type="text" readonly aria-label="管理密钥">
+      <button class="primary" id="copy-key" type="button">复制密钥</button>
+      <button class="secondary" id="accept-key" type="button">已保存</button>
+    </article>
+  </dialog>
+  <dialog id="share-dialog">
+    <article>
+      <header><h2>分享这棵树</h2><button type="button" class="close" data-close="share-dialog" aria-label="关闭">×</button></header>
+      <img id="tree-qr" alt="打开这棵圣诞树的二维码">
+      <input id="share-url" type="text" readonly aria-label="这棵树的网址">
+      <button class="primary" id="copy-share" type="button">复制网址</button>
+      <a id="download-qr" download="圣诞祝福树.gif">保存二维码</a>
+      <p id="share-note" class="media-note" role="status" hidden></p>
+    </article>
+  </dialog>
+  <dialog id="welcome-dialog">
+    <form id="welcome-form">
+      <header><h2>编辑欢迎语</h2><button type="button" class="close" data-close="welcome-dialog" aria-label="关闭">×</button></header>
+      <textarea id="welcome-text" maxlength="60" rows="2" required aria-label="欢迎语"></textarea>
+      <button class="primary" type="submit">保存欢迎语</button>
+      <p id="welcome-note" class="media-note" role="status" hidden></p>
+    </form>
+  </dialog>
+  <audio id="song" src="../miniprogram/assets/jingle-bells.mp3" loop preload="none"></audio>
+  <script src="../miniprogram/lib/geometry.js"></script>
+  <script src="../miniprogram/lib/settings.js"></script>
+  <script src="../miniprogram/lib/tree-scene.js"></script>
+  <script src="../miniprogram/lib/card-content.js"></script>
+  <script src="card-media.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>

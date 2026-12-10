@@ -1,0 +1,9 @@
+{
+  "pages": ["pages/tree/index"],
+  "window": {
+    "navigationBarTitleText": "冬日来信",
+    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#122321",
+    "backgroundColor": "#122321"
+  }
+}
